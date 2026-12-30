@@ -126,8 +126,8 @@ body {
   .spacer { min-height: 2rem; }
   #app { padding: 2.2rem 2.4rem 1.4rem; }
   #status { font-size: 1.05rem; }
-  .qbtn { height: 3.8rem; font-size: 1.25rem; margin-right: 0.7rem; }
-  .qbtn svg { width: 1.65rem; height: 1.65rem; margin-right: 0.45rem; }
+  .qbtn { height: 3.8rem; font-size: 1.12rem; margin-right: 0.6rem; }
+  .qbtn svg { width: 1.4rem; height: 1.4rem; margin-right: 0.35rem; }
 }
 
 /* Night mode */
@@ -177,6 +177,10 @@ body.is-night #night { display: -webkit-flex; display: flex; }
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
       <span>Cameras</span>
     </a>
+    <a class="qbtn" id="btnChores" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M8.5 13.5l2.5 2.5 4.5-5"/></svg>
+      <span>Chores</span>
+    </a>
   </div>
 
   <div class="cards">
@@ -212,7 +216,8 @@ var CONFIG = {
     gemini: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;component=com.google.android.apps.bard/.shellapp.BardEntryPointActivity;S.browser_fallback_url=https%3A%2F%2Fgemini.google.com;end',
     chatgpt: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;component=com.openai.chatgpt/.MainActivity;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com;end',
     spotify: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;component=com.spotify.music/.MainActivity;S.browser_fallback_url=https%3A%2F%2Fopen.spotify.com;end',
-    camviewer: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;component=app.camviewer/.MainActivity;end'
+    camviewer: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;component=app.camviewer/.MainActivity;end',
+    chores: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;component=com.family.choreboard/.MainActivity;end'
   }
 };
 /* =========================================================== */
@@ -244,6 +249,7 @@ var CONFIG = {
   $('btnChatGPT').href = CONFIG.apps.chatgpt;
   $('btnSpotify').href = CONFIG.apps.spotify;
   $('btnCam').href = CONFIG.apps.camviewer;
+  $('btnChores').href = CONFIG.apps.chores;
 
   // Open-Meteo gives local times like "2026-11-08T14:00". Parse by hand for old WebViews.
   function parseLocal(s) {
@@ -493,4 +499,4 @@ var CONFIG = {
 })();
 </script>
 </body>
-</html>
+</html>
