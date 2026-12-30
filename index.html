@@ -126,7 +126,8 @@ body {
   .spacer { min-height: 2rem; }
   #app { padding: 2.2rem 2.4rem 1.4rem; }
   #status { font-size: 1.05rem; }
-  .qbtn { height: 3.8rem; font-size: 1.35rem; margin-right: 0.8rem; }
+  .qbtn { height: 3.8rem; font-size: 1.25rem; margin-right: 0.7rem; }
+  .qbtn svg { width: 1.65rem; height: 1.65rem; margin-right: 0.45rem; }
 }
 
 /* Night mode */
@@ -168,6 +169,10 @@ body.is-night #night { display: -webkit-flex; display: flex; }
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       <span>ChatGPT</span>
     </a>
+    <a class="qbtn" id="btnSpotify" href="#">
+      <svg viewBox="0 0 24 24" fill="#1DB954" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.42c-.18.3-.56.39-.86.21-2.36-1.44-5.33-1.77-8.83-.97-.34.08-.68-.13-.76-.47-.08-.34.13-.68.47-.76 3.83-.87 7.12-.5 9.77 1.12.3.19.39.57.21.87zm1.22-2.72c-.23.37-.71.49-1.08.26-2.7-1.66-6.82-2.14-10.01-1.17-.42.13-.86-.11-.99-.53-.13-.42.11-.86.53-.99 3.64-1.11 8.18-.57 11.29 1.35.37.23.49.71.26 1.08zm.11-2.83C14.68 8.95 9.33 8.77 6.24 9.71c-.5.15-1.02-.13-1.17-.63-.15-.5.13-1.02.63-1.17 3.55-1.08 9.45-.87 13.18 1.34.45.27.59.84.33 1.29-.27.44-.84.59-1.29.33z"/></svg>
+      <span>Spotify</span>
+    </a>
     <a class="qbtn" id="btnCam" href="#">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
       <span>Cameras</span>
@@ -202,11 +207,12 @@ var CONFIG = {
     wakeSeconds: 30          // tap during night mode to show the full dashboard for this long
   },
   // Quick-launch app targets (Android intents for Fully Kiosk / Chrome on Fire OS)
-  // For CamViewer, replace packageName below if your APK uses a different ID.
+  // Each target is package/activity. Fully needs the activity named; a package alone does nothing or shows a chooser.
   apps: {
-    gemini: 'intent:#Intent;package=com.google.android.apps.bard;S.browser_fallback_url=https%3A%2F%2Fgemini.google.com;end',
-    chatgpt: 'intent:#Intent;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com;end',
-    camviewer: 'intent:#Intent;package=com.camviewer;end'
+    gemini: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;component=com.google.android.apps.bard/.shellapp.BardEntryPointActivity;S.browser_fallback_url=https%3A%2F%2Fgemini.google.com;end',
+    chatgpt: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;component=com.openai.chatgpt/.MainActivity;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com;end',
+    spotify: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;component=com.spotify.music/.MainActivity;S.browser_fallback_url=https%3A%2F%2Fopen.spotify.com;end',
+    camviewer: 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;component=app.camviewer/.MainActivity;end'
   }
 };
 /* =========================================================== */
@@ -236,6 +242,7 @@ var CONFIG = {
   // Wire up quick-launch buttons
   $('btnGemini').href = CONFIG.apps.gemini;
   $('btnChatGPT').href = CONFIG.apps.chatgpt;
+  $('btnSpotify').href = CONFIG.apps.spotify;
   $('btnCam').href = CONFIG.apps.camviewer;
 
   // Open-Meteo gives local times like "2026-11-08T14:00". Parse by hand for old WebViews.
