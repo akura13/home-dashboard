@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b1026">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Home">
@@ -10,12 +12,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Home Dashboard</title>
 <style>
-/* Written for Safari 12 (iPad mini 2): no flex `gap`, no `inset`, no optional chaining. */
+/* Compatible with Fire OS 7 (Android 9 WebView) and Safari 12: no flex `gap`, no `inset`, no optional chaining. */
 :root {
   --text: #ffffff;
   --text-2: rgba(255,255,255,0.72);
   --text-3: rgba(255,255,255,0.5);
   --card: rgba(0,0,0,0.20);
+  --card-btn: rgba(255,255,255,0.12);
+  --card-btn-active: rgba(255,255,255,0.24);
   --line: rgba(255,255,255,0.16);
   --night-text: #4a4a4a;
   --night-text-2: #2e2e2e;
@@ -24,7 +28,7 @@
 html { font-size: 2vmin; height: 100%; background: #0b1026; }
 body {
   height: 100%; overflow: hidden; color: var(--text);
-  font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none;
   -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
   background: #0b1026;
@@ -34,46 +38,73 @@ body {
 #app {
   position: relative; z-index: 1; height: 100%;
   display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
-  padding: 3rem 3.4rem 2rem;
+  padding: 2.6rem 3.2rem 1.8rem;
   text-shadow: 0 1px 6px rgba(0,0,0,0.18);
 }
 .top { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: flex-start; align-items: flex-start; }
 .clock { line-height: 1; }
-#time { font-size: 13rem; font-weight: 200; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-#ampm { font-size: 3rem; font-weight: 400; letter-spacing: 0; margin-left: 0.6rem; color: var(--text-2); }
-#date { font-size: 2.6rem; font-weight: 500; margin-top: 1rem; color: var(--text); }
-.now { text-align: right; padding-top: 1rem; }
+#time { font-size: 12.5rem; font-weight: 300; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+#ampm { font-size: 2.8rem; font-weight: 400; letter-spacing: 0; margin-left: 0.6rem; color: var(--text-2); }
+#date { font-size: 2.4rem; font-weight: 500; margin-top: 0.8rem; color: var(--text); }
+.now { text-align: right; padding-top: 0.8rem; }
 .now-row { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: flex-end; justify-content: flex-end; }
-#nowIcon { width: 8rem; height: 8rem; margin-right: 1rem; }
+#nowIcon { width: 7.6rem; height: 7.6rem; margin-right: 1rem; }
 #nowIcon svg { width: 100%; height: 100%; }
-#nowTemp { font-size: 8rem; font-weight: 200; line-height: 1; letter-spacing: -0.03em; }
-#nowDesc { font-size: 2.2rem; font-weight: 500; margin-top: 0.4rem; }
-#nowMeta { font-size: 1.7rem; color: var(--text-2); margin-top: 0.5rem; }
-.spacer { -webkit-flex: 1; flex: 1; min-height: 1rem; }
+#nowTemp { font-size: 7.6rem; font-weight: 300; line-height: 1; letter-spacing: -0.03em; }
+#nowDesc { font-size: 2.1rem; font-weight: 500; margin-top: 0.4rem; }
+#nowMeta { font-size: 1.6rem; color: var(--text-2); margin-top: 0.45rem; }
+.spacer { -webkit-flex: 1; flex: 1; min-height: 0.8rem; }
+
+/* Quick launch row */
+.quick-row {
+  display: -webkit-flex; display: flex;
+  margin-bottom: 1.2rem;
+}
+.qbtn {
+  -webkit-flex: 1; flex: 1;
+  display: -webkit-flex; display: flex;
+  -webkit-align-items: center; align-items: center;
+  -webkit-justify-content: center; justify-content: center;
+  height: 4.2rem;
+  margin-right: 1.2rem;
+  border-radius: 1.2rem;
+  background: var(--card-btn);
+  border: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-shadow: none;
+}
+.qbtn:last-child { margin-right: 0; }
+.qbtn:active { background: var(--card-btn-active); }
+.qbtn svg { width: 1.9rem; height: 1.9rem; margin-right: 0.7rem; -webkit-flex-shrink: 0; flex-shrink: 0; }
+
 .cards { display: -webkit-flex; display: flex; }
-.card { background: var(--card); border-radius: 1.6rem; padding: 1.4rem 1.8rem; }
-.card h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); margin-bottom: 0.6rem; text-shadow: none; }
-#hourlyCard { -webkit-flex: 1.1; flex: 1.1; margin-right: 1.4rem; }
+.card { background: var(--card); border-radius: 1.6rem; padding: 1.2rem 1.6rem; }
+.card h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); margin-bottom: 0.5rem; text-shadow: none; }
+#hourlyCard { -webkit-flex: 1.25; flex: 1.25; margin-right: 1.2rem; }
 #dailyCard { -webkit-flex: 1; flex: 1; }
 #hourly { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; }
-.hr { text-align: center; -webkit-flex: 1; flex: 1; padding-top: 0.6rem; }
-.hr .t { font-size: 1.55rem; font-weight: 600; }
-.hr .i { width: 3.6rem; height: 3.6rem; margin: 0.9rem auto 0; }
+.hr { text-align: center; -webkit-flex: 1; flex: 1; padding-top: 0.5rem; }
+.hr .t { font-size: 1.45rem; font-weight: 600; }
+.hr .i { width: 3.4rem; height: 3.4rem; margin: 0.8rem auto 0; }
 .hr .i svg { width: 100%; height: 100%; }
-.hr .p { font-size: 1.2rem; font-weight: 600; color: #8fd8ff; height: 1.6rem; line-height: 1.6rem; }
-.hr .v { font-size: 1.9rem; font-weight: 500; margin-top: 0.3rem; }
-.day { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 3.1rem; border-bottom: 1px solid var(--line); }
+.hr .p { font-size: 1.15rem; font-weight: 600; color: #8fd8ff; height: 1.5rem; line-height: 1.5rem; }
+.hr .v { font-size: 1.8rem; font-weight: 500; margin-top: 0.25rem; }
+.day { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 2.55rem; border-bottom: 1px solid var(--line); }
 .day:last-child { border-bottom: 0; }
-.day .n { width: 5.6rem; font-size: 1.65rem; font-weight: 600; }
-.day .i { width: 2.6rem; height: 2.6rem; }
+.day .n { width: 5.2rem; font-size: 1.5rem; font-weight: 600; }
+.day .i { width: 2.4rem; height: 2.4rem; }
 .day .i svg { width: 100%; height: 100%; }
-.day .p { width: 3rem; font-size: 1.15rem; font-weight: 600; color: #8fd8ff; padding-left: 0.4rem; }
-.day .lo { width: 3.2rem; text-align: right; font-size: 1.65rem; color: var(--text-2); }
-.day .hi { width: 3.2rem; text-align: right; font-size: 1.65rem; font-weight: 600; }
-.bar { -webkit-flex: 1; flex: 1; height: 0.5rem; border-radius: 0.25rem; background: rgba(255,255,255,0.18); margin: 0 0.7rem 0 0.7rem; position: relative; overflow: hidden; }
-.bar span { position: absolute; top: 0; bottom: 0; border-radius: 0.25rem; background: -webkit-linear-gradient(left, #7fd3ff, #ffd36b, #ff9a4d); background: linear-gradient(to right, #7fd3ff, #ffd36b, #ff9a4d); }
-#status { font-size: 1.2rem; color: var(--text-3); margin-top: 1.2rem; display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; text-shadow: none; }
-#status .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #4cd964; margin-right: 0.5rem; vertical-align: middle; position: relative; top: -0.1rem; }
+.day .p { width: 2.9rem; font-size: 1.1rem; font-weight: 600; color: #8fd8ff; padding-left: 0.35rem; }
+.day .lo { width: 3rem; text-align: right; font-size: 1.5rem; color: var(--text-2); }
+.day .hi { width: 3rem; text-align: right; font-size: 1.5rem; font-weight: 600; }
+.bar { -webkit-flex: 1; flex: 1; height: 0.48rem; border-radius: 0.24rem; background: rgba(255,255,255,0.18); margin: 0 0.65rem; position: relative; overflow: hidden; }
+.bar span { position: absolute; top: 0; bottom: 0; border-radius: 0.24rem; background: -webkit-linear-gradient(left, #7fd3ff, #ffd36b, #ff9a4d); background: linear-gradient(to right, #7fd3ff, #ffd36b, #ff9a4d); }
+#status { font-size: 1.15rem; color: var(--text-3); margin-top: 1rem; display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; text-shadow: none; }
+#status .dot { display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #4cd964; margin-right: 0.5rem; vertical-align: middle; position: relative; top: -0.1rem; }
 #status .dot.stale { background: #ff9500; }
 .empty { color: var(--text-3); font-size: 1.5rem; padding: 2rem 0; text-align: center; }
 
@@ -81,8 +112,8 @@ body {
 @media (orientation: portrait) {
   html { font-size: 2.15vmin; }
   .cards { -webkit-flex-direction: column; flex-direction: column; }
-  #hourlyCard { margin-right: 0; margin-bottom: 1.4rem; }
-  .day { height: 3.4rem; }
+  #hourlyCard { margin-right: 0; margin-bottom: 1.2rem; }
+  .day { height: 3.1rem; }
   #time { font-size: 9rem; }
   #ampm { font-size: 2.4rem; }
   #date { font-size: 2.1rem; }
@@ -92,9 +123,10 @@ body {
   #nowDesc { font-size: 1.9rem; }
   #nowMeta { font-size: 1.25rem; white-space: nowrap; }
   #statusRight { display: none; }
-  .spacer { min-height: 2.4rem; }
-  #app { padding: 2.4rem 2.6rem 1.6rem; }
+  .spacer { min-height: 2rem; }
+  #app { padding: 2.2rem 2.4rem 1.4rem; }
   #status { font-size: 1.05rem; }
+  .qbtn { height: 3.8rem; font-size: 1.35rem; margin-right: 0.8rem; }
 }
 
 /* Night mode */
@@ -126,9 +158,25 @@ body.is-night #night { display: -webkit-flex; display: flex; }
     </div>
   </div>
   <div class="spacer"></div>
+
+  <div class="quick-row">
+    <a class="qbtn" id="btnGemini" href="#">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C12.8 7.6 16.4 11.2 22 12C16.4 12.8 12.8 16.4 12 22C11.2 16.4 7.6 12.8 2 12C7.6 11.2 11.2 7.6 12 2Z" fill="#8fd8ff"/></svg>
+      <span>Gemini</span>
+    </a>
+    <a class="qbtn" id="btnChatGPT" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>ChatGPT</span>
+    </a>
+    <a class="qbtn" id="btnCam" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+      <span>Cameras</span>
+    </a>
+  </div>
+
   <div class="cards">
     <div class="card" id="hourlyCard"><h3>Hourly</h3><div id="hourly"><div class="empty">—</div></div></div>
-    <div class="card" id="dailyCard"><h3 id="dailyTitle">5-Day Forecast</h3><div id="daily"><div class="empty">—</div></div></div>
+    <div class="card" id="dailyCard"><h3 id="dailyTitle">7-Day Forecast</h3><div id="daily"><div class="empty">—</div></div></div>
   </div>
   <div id="status"><span id="statusLeft"></span><span id="statusRight">Tap here to refresh</span></div>
 </div>
@@ -143,15 +191,22 @@ var CONFIG = {
   longitude: 172.6362,
   timezone: 'Pacific/Auckland',
   use24Hour: false,          // true = 19:42, false = 7:42 pm
-  hourlyCount: 7,            // hours shown in the hourly strip
-  dailyCount: 5,             // days shown in the forecast list
+  hourlyCount: 8,            // hours shown in the hourly strip (widened for 16:10)
+  dailyCount: 7,             // days shown in the forecast list (expanded for 16:10)
   weatherRefreshMinutes: 15, // how often to fetch weather
-  fullReloadHours: 6,        // reload the page now and then (keeps old Safari healthy + picks up your updates)
+  fullReloadHours: 6,        // reload the page now and then
   night: {
     enabled: true,
     start: '22:00',          // 24-hour time night mode begins
     end: '06:30',            // 24-hour time night mode ends
     wakeSeconds: 30          // tap during night mode to show the full dashboard for this long
+  },
+  // Quick-launch app targets (Android intents for Fully Kiosk / Chrome on Fire OS)
+  // For CamViewer, replace packageName below if your APK uses a different ID.
+  apps: {
+    gemini: 'intent:#Intent;package=com.google.android.apps.bard;S.browser_fallback_url=https%3A%2F%2Fgemini.google.com;end',
+    chatgpt: 'intent:#Intent;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com;end',
+    camviewer: 'intent:#Intent;package=com.camviewer;end'
   }
 };
 /* =========================================================== */
@@ -178,7 +233,12 @@ var CONFIG = {
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function load(k) { try { var s = localStorage.getItem(k); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 
-  // Open-Meteo gives local times like "2026-11-08T14:00". Safari 12 would read those as UTC, so parse by hand.
+  // Wire up quick-launch buttons
+  $('btnGemini').href = CONFIG.apps.gemini;
+  $('btnChatGPT').href = CONFIG.apps.chatgpt;
+  $('btnCam').href = CONFIG.apps.camviewer;
+
+  // Open-Meteo gives local times like "2026-11-08T14:00". Parse by hand for old WebViews.
   function parseLocal(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s);
     if (!m) return new Date(NaN);
@@ -204,7 +264,6 @@ var CONFIG = {
     return rays + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + SUN + '"/>';
   }
   function moonSvg(cx, cy, r) {
-    // crescent: big circle minus offset circle
     return '<path fill="' + MOON + '" d="M' + (cx + r * 0.2) + ' ' + (cy - r) + 'A' + r + ' ' + r + ' 0 1 0 ' + (cx + r) + ' ' + (cy + r * 0.35) +
       'A' + (r * 0.8) + ' ' + (r * 0.8) + ' 0 1 1 ' + (cx + r * 0.2) + ' ' + (cy - r) + 'Z"/>';
   }
@@ -308,14 +367,14 @@ var CONFIG = {
       var sub = DAYS[now.getDay()].slice(0, 3) + ' ' + now.getDate() + ' ' + MONTHS[now.getMonth()].slice(0, 3);
       if (weather && weather.current) sub += '  ·  ' + Math.round(weather.current.temperature_2m) + '°';
       $('nSub').textContent = sub;
-      if (now.getMinutes() !== lastShiftMin) { // drift slightly each minute so nothing sits still all night
+      if (now.getMinutes() !== lastShiftMin) {
         lastShiftMin = now.getMinutes();
         var x = Math.round((Math.random() - 0.5) * 6), y = Math.round((Math.random() - 0.5) * 6);
         $('nightInner').style.webkitTransform = $('nightInner').style.transform = 'translate(' + x + 'vmin,' + y + 'vmin)';
       }
     }
     if (now.getSeconds() === 0 || !bgKey) setBg(pickBg(now));
-    if (weather && now.getSeconds() === 0 && now.getMinutes() === 0) renderWeather(); // roll hourly strip forward
+    if (weather && now.getSeconds() === 0 && now.getMinutes() === 0) renderWeather();
     setTimeout(tickClock, 1000 - (Date.now() % 1000) + 20);
   }
 
@@ -352,7 +411,6 @@ var CONFIG = {
     meta += '   ·   ' + compass(c.wind_direction_10m) + ' ' + Math.round(c.wind_speed_10m) + ' km/h';
     $('nowMeta').textContent = meta;
 
-    // hourly: from the current hour onward
     var start = 0, curHour = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours()).getTime();
     for (var i = 0; i < h.time.length; i++) { if (parseLocal(h.time[i]).getTime() >= curHour) { start = i; break; } }
     var html = '';
@@ -365,7 +423,6 @@ var CONFIG = {
     }
     $('hourly').innerHTML = html || '<div class="empty">—</div>';
 
-    // daily with Apple-style range bars
     var n = Math.min(CONFIG.dailyCount, d.time.length), lo = 99, hi = -99, k;
     for (k = 0; k < n; k++) { lo = Math.min(lo, d.temperature_2m_min[k]); hi = Math.max(hi, d.temperature_2m_max[k]); }
     var span = Math.max(hi - lo, 1), dh = '';
@@ -408,8 +465,8 @@ var CONFIG = {
       h.time.push(iso(t, true)); h.temperature_2m.push(12 + 7 * Math.sin((hr - 9) / 24 * 2 * Math.PI));
       h.weather_code.push(codes[Math.floor(i / 3) % codes.length]); h.precipitation_probability.push([0, 10, 30, 60, 20][i % 5]); h.is_day.push(hr >= 6 && hr < 21 ? 1 : 0);
     }
-    var d = { time: [], weather_code: [2, 61, 3, 0, 80, 1], temperature_2m_max: [19, 15, 17, 22, 16, 18], temperature_2m_min: [9, 8, 7, 10, 6, 8], precipitation_probability_max: [10, 70, 20, 0, 40, 5], sunrise: [], sunset: [], uv_index_max: [6, 3, 5, 8, 4, 6] };
-    for (var k = 0; k < 6; k++) { var dd = new Date(base.getTime() + k * 86400000); d.time.push(iso(dd)); d.sunrise.push(iso(dd) + 'T05:58'); d.sunset.push(iso(dd) + 'T20:41'); }
+    var d = { time: [], weather_code: [2, 61, 3, 0, 80, 1, 2], temperature_2m_max: [19, 15, 17, 22, 16, 18, 20], temperature_2m_min: [9, 8, 7, 10, 6, 8, 11], precipitation_probability_max: [10, 70, 20, 0, 40, 5, 15], sunrise: [], sunset: [], uv_index_max: [6, 3, 5, 8, 4, 6, 7] };
+    for (var k = 0; k < 7; k++) { var dd = new Date(base.getTime() + k * 86400000); d.time.push(iso(dd)); d.sunrise.push(iso(dd) + 'T05:58'); d.sunset.push(iso(dd) + 'T20:41'); }
     return { current: { temperature_2m: 17.4, apparent_temperature: 16.1, relative_humidity_2m: 62, weather_code: 2, is_day: 1, wind_speed_10m: 14, wind_direction_10m: 70 }, hourly: h, daily: d };
   }
 
@@ -418,7 +475,6 @@ var CONFIG = {
   $('status').addEventListener('click', function () { $('statusRight').textContent = 'Refreshing…'; fetchWeather(); setTimeout(function () { $('statusRight').textContent = 'Tap here to refresh'; }, 3000); });
   function tickClockOnce() { var n = new Date(); document.body.className = (isNightTime(n) && Date.now() > nightWakeUntil) ? 'is-night' : ''; }
 
-  // Show cached weather straight away (e.g. after a reload or while Wi-Fi is down)
   var cached = load('dash.weather');
   if (cached && cached.data && !params.demo && Date.now() - cached.at < 12 * 3600000) { weather = cached.data; lastOk = cached.at; renderWeather(); }
 
